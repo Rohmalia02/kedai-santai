@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F4C81" />
+  <title>Kedai Santai — Aplikasi Kasir &amp; Pencatatan Kasbon</title>
+  <meta name="description" content="Prototype interaktif Kedai Santai: Aplikasi Kasir (POS) &amp; Pencatatan Kasbon untuk Warung Sembako dan Warkop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP CONTROL BAR (Outside Phone Frame) -->
+  <header class="app-toolbar" role="banner">
+    <div class="toolbar-brand">
+      <div class="toolbar-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l1.5-5h15L21 9" />
+          <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+          <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" />
+          <path d="M9 21v-6h6v6" />
+        </svg>
+      </div>
+      <div class="toolbar-titles">
+        <h1>Kedai Santai</h1>
+        <span>Warung Sembako &amp; Warkop &bull; Prototype Kasir &amp; Kasbon</span>
+      </div>
+    </div>
+
+    <div class="mode-switcher" role="tablist" aria-label="Mode tampilan prototype">
+      <button type="button" id="btn-mode-interactive" class="mode-btn active" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+          <line x1="12" y1="18" x2="12.01" y2="18" />
+        </svg>
+        <span>Mode Interaktif (Single Screen)</span>
+      </button>
+      <button type="button" id="btn-mode-blueprint" class="mode-btn" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Galeri 12 Layar (Blueprint View)</span>
+      </button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" id="btn-reset-demo" class="btn-toolbar-reset" title="Kembalikan data contoh awal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Reset Data Demo</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- INTERACTIVE SINGLE SCREEN MODE -->
+    <section id="view-interactive" class="interactive-stage" aria-label="Mode Interaktif">
+      <div class="phone-wrapper">
+        <div class="phone-frame" id="main-phone-frame">
+          <!-- Phone Status Bar -->
+          <div class="phone-status-bar" aria-hidden="true">
+            <span class="status-time" id="status-clock">09:41</span>
+            <div class="status-notch"></div>
+            <div class="status-icons">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                <path d="M2 18h2v2H2zm4-4h2v6H6zm4-4h2v10h-2zm4-4h2v14h-2zm4-4h2v18h-2z" />
+              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <circle cx="12" cy="20" r="1" fill="currentColor" />
+              </svg>
+              <div class="battery-icon"><span></span></div>
+            </div>
+          </div>
+
+          <!-- Active Screen Render Root -->
+          <div id="screen-root" class="screen-root"></div>
+
+          <!-- Phone Home Indicator -->
+          <div class="phone-home-bar" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <!-- In-Phone Modal Overlay -->
+          <div id="modal-root" class="modal-overlay hidden" role="dialog" aria-modal="true"></div>
+
+          <!-- In-Phone Toast Notification -->
+          <div id="toast-root" class="toast-container" aria-live="polite"></div>
+        </div>
+        <div class="phone-caption">
+          <span id="active-screen-label">1. Splash Screen</span>
+          <span class="dot-sep">&bull;</span>
+          <button type="button" id="btn-jump-blueprint" class="link-caption">Lihat semua layar &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLUEPRINT GALLERY VIEW -->
+    <section id="view-blueprint" class="blueprint-stage hidden" aria-label="Galeri Blueprint Layar">
+      <div class="blueprint-intro">
+        <div>
+          <h2>Galeri Blueprint — Kedai Santai</h2>
+          <p>Menampilkan <strong>13 rancangan layar lengkap</strong> (termasuk Pengaturan) secara real-time sesuai data aktif. Klik layar mana saja untuk membukanya di <strong>Mode Interaktif</strong>.</p>
+        </div>
+        <span class="blueprint-count-pill">13 Layar Aktif</span>
+      </div>
+      <div id="blueprint-grid" class="blueprint-grid"></div>
+    </section>
+  </main>
+
+  <!-- PRINT-ONLY RECEIPT CONTAINER -->
+  <div id="print-receipt-root" class="print-only" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
